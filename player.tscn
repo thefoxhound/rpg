@@ -1,6 +1,7 @@
-[gd_scene load_steps=21 format=3 uid="uid://iw265nvrbyxn"]
+[gd_scene load_steps=26 format=3 uid="uid://iw265nvrbyxn"]
 
 [ext_resource type="Script" uid="uid://dx8jya5mud3nt" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://cic78885xat0p" path="res://swoosh.tscn" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://dm7x4v8dmxccv" path="res://art/chars/characters.png" id="2_onrkg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
@@ -42,6 +43,22 @@ region = Rect2(160, 64, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
 atlas = ExtResource("2_onrkg")
 region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(224, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(384, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pylmc"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(352, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbfsw"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(320, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
 atlas = ExtResource("2_onrkg")
@@ -118,6 +135,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pylmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfsw")
+}],
+"loop": true,
+"name": &"range_attack",
+"speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_nvl01")
 }, {
 "duration": 1.0,
@@ -145,7 +179,9 @@ radius = 7.07107
 
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -23)
+collision_mask = 21
 script = ExtResource("1_4flbx")
+swoosh_scene = ExtResource("2_i3pqv")
 
 [node name="ColliderStanding" type="CollisionShape2D" parent="."]
 position = Vector2(0, 7)
@@ -154,7 +190,8 @@ shape = SubResource("CapsuleShape2D_onrkg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, 3)
 sprite_frames = SubResource("SpriteFrames_4flbx")
-animation = &"jump"
+animation = &"range_attack"
+frame_progress = 0.984807
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

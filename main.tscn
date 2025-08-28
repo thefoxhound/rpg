@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://b5qr1lvfnl1tj"]
+[gd_scene load_steps=9 format=3 uid="uid://b5qr1lvfnl1tj"]
 
 [ext_resource type="Script" uid="uid://cx6018gdm57pf" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://d3dausa3qabhs" path="res://art/tiles/sheet.png" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://iw265nvrbyxn" path="res://player.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b4pir24ltiqr3" path="res://enemy_dummy.tscn" id="4_1bvp3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
 texture = ExtResource("1_ig7tw")
@@ -243,3 +244,7 @@ layer_0/tile_data = PackedInt32Array(-65525, 851968, 3, -131061, 851968, 3, -196
 
 [node name="Player" parent="Props" instance=ExtResource("3_h2yge")]
 position = Vector2(0, -20)
+collision_layer = 0
+
+[node name="EnemyDummy" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(85, -9)

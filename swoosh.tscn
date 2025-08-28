@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://cic78885xat0p"]
+
+[ext_resource type="Script" uid="uid://d3tp4qvc0pv4y" path="res://swoosh.gd" id="1_gxisp"]
+[ext_resource type="Texture2D" uid="uid://og5xury1e31x" path="res://art/chars/swoosh.png" id="2_0fnbj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21vo4"]
+atlas = ExtResource("2_0fnbj")
+region = Rect2(106, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxfd8"]
+atlas = ExtResource("2_0fnbj")
+region = Rect2(75, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8jno"]
+atlas = ExtResource("2_0fnbj")
+region = Rect2(44, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpv3e"]
+atlas = ExtResource("2_0fnbj")
+region = Rect2(13, 0, 21, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ktnxd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21vo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxfd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8jno")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpv3e")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vohwe"]
+size = Vector2(17, 32)
+
+[node name="Swoosh" type="Area2D"]
+position = Vector2(0, -15)
+collision_layer = 16
+collision_mask = 4
+script = ExtResource("1_gxisp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_ktnxd")
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_vohwe")
+
+[node name="FloorRay" type="RayCast2D" parent="."]
+position = Vector2(0, -2)
+target_position = Vector2(0, 28)
+hit_from_inside = true
+
+[node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(-7, 0)
+scale = Vector2(0.823587, 0.811258)
+target_position = Vector2(7, 0)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

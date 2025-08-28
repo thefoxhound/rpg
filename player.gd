@@ -14,6 +14,13 @@ extends CharacterBody2D
 
 @export var sprint_multiplier: float = 1.50   # optionnel
 
+@export var swoosh_scene: PackedScene
+@export var attack_cooldown: float = 0.20
+@export var attack_offset: Vector2 = Vector2(5, 0)  # décale le spawn devant les mains
+
+var _attack_cd: float = 0.0
+
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col_stand: CollisionShape2D = $ColliderStanding
 @onready var col_crouch: CollisionShape2D = $ColliderCrouch
@@ -27,6 +34,12 @@ func _physics_process(dt: float) -> void:
 	# --- GRAVITÉ ---
 	var gravity := ProjectSettings.get_setting("physics/2d/default_gravity") as float
 	velocity.y += gravity * gravity_scale * dt
+	# --- COOLDOWN RANGE ATTACK BASIC ---
+	_attack_cd = max(_attack_cd - dt, 0.0)
+	var do_attack := Input.is_action_just_pressed("attack")
+	if do_attack and _attack_cd <= 0.0 and not _wants_crouch:
+		_perform_attack()
+
 
 	# --- INPUTS (utilise tes actions perso OU celles-ci) ---
 	var move_input := (
@@ -135,3 +148,23 @@ func _can_stand_up() -> bool:
 	# Décalage léger vers le haut (ajuste au besoin)
 	var up_offset := Vector2(0, -4)
 	return not test_move(global_transform, up_offset)
+
+func _perform_attack() -> void:
+	if swoosh_scene == null:
+		return
+
+	anim.play("range_attack")
+
+	var p := swoosh_scene.instantiate()
+	get_tree().current_scene.add_child(p)  # 1) DANS L’ARBRE
+
+	var side := 1 if _facing_right else -1
+	# ↓ garde une petite valeur (−2 ou 0) pour éviter de spawner trop haut
+	var spawn_pos := global_position + Vector2(attack_offset.x * side, attack_offset.y)
+	p.global_position = spawn_pos           # 2) POSITION
+
+	# 3) CONFIGURE → direction + owner (flip sprite OK car anim existe)
+	if "configure" in p:
+		p.configure(self, _facing_right)
+
+	_attack_cd = attack_cooldown
